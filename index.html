@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pose Match Game - Fixed</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="particles-container" id="particles"></div>
+    
+    <div class="phase login-phase active" id="loginPhase">
+        <div class="background-overlay"></div>
+        <div class="login-container">
+            <div class="game-logo">
+                <h1 class="title-main">POSE MATCH</h1>
+                <p style="color: #ccc; margin-top: -20px;">Thử thách tạo dáng cùng AI</p>
+            </div>
+            <form class="login-form" id="loginForm">
+                <div class="input-container">
+                    <div class="input-group">
+                        <input type="text" id="playerName" placeholder=" " required>
+                        <label for="playerName">Nhập tên của bạn</label>
+                    </div>
+                </div>
+                <button type="submit" class="start-btn">🎮 BẮT ĐẦU NGAY</button>
+            </form>
+        </div>
+        
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Đang khởi động Camera...</h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="phase game-phase" id="gamePhase">
+        <div class="background-overlay"></div>
+        
+        <div class="game-ui">
+            <div class="game-header">
+                <div class="round-info">Round <span id="currentRound">1</span>/<span id="totalRounds">5</span></div>
+                <div class="timer-container">
+                    <div class="timer-circle"><span id="timerText">Ready</span></div>
+                </div>
+                <div class="score-info">Điểm: <span id="currentScore">0</span></div>
+            </div>
+            
+            <div class="game-content">
+                <div class="camera-section">
+                    <video id="videoElement" class="camera-feed" autoplay muted playsinline></video>
+                    <canvas id="poseCanvas" class="pose-overlay"></canvas>
+                    
+                    <div class="similarity-indicator">
+                        <div class="similarity-bar"><div class="similarity-fill" id="similarityFill"></div></div>
+                        <span id="similarityText" style="color: white; font-weight: 600;">Hãy đứng vào khung hình</span>
+                    </div>
+                </div>
+                
+                <div class="pose-section">
+                    <div class="pose-card">
+                        <div class="pose-title">Làm theo dáng này:</div>
+                        
+                        <img id="targetPoseImage" class="pose-image" src="" alt="Target Pose">
+                        
+                        <div class="pose-difficulty" id="poseDifficulty">Easy</div>
+
+                        <div class="qr-section">
+                            <img src="qr_TF.png" alt="Scan QR" class="qr-img">
+                            <span class="qr-hint">Quét mã để tham tham gia sự kiện</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="score-popup" id="scorePopup">
+            <span class="score-value">+0</span>
+        </div>
+    </div>
+       
+    <div class="phase end-phase" id="endPhase">
+        <div class="end-container">
+            <h1 class="end-title">🎉 KẾT QUẢ TRẬN ĐẤU</h1>
+            
+            <div class="final-score"> 
+                <span class="label">Tổng điểm của bạn</span>
+                <span class="score-number" id="finalScore">0</span>
+            </div>
+            
+            <div class="end-actions">
+                <button class="action-btn primary" id="playAgainBtn">
+                    🔄 Chơi lại
+                </button>
+                
+                <button class="action-btn secondary" id="newPlayerBtn">
+                    👤 Người chơi mới
+                </button>
+            </div>
+        </div>
+
+        <div class="confetti-container" id="confetti"></div>
+    </div>
+    
+    <script src="pose-processor.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
